@@ -4,6 +4,7 @@ import { VideoUploader } from "../components/VideoUploader";
 import { ProcessingSteps } from "../components/ProcessingSteps";
 import { TranslationResult } from "../components/TranslationResult";
 import { DemoBadge } from "../components/Disclaimer";
+import { PageHeader } from "../components/PageHeader";
 import { useAppState } from "../state/AppState";
 import { translationService } from "../services/translationService";
 import type { ProcessingStage, ProcessingStageId } from "../types/translation";
@@ -34,18 +35,19 @@ export function UploadTranslationPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-extrabold text-ink-950">Upload a Sign Language Video</h1>
-        {view !== "select" && <DemoBadge />}
-      </div>
+    <>
+      <PageHeader
+        title="Upload a Sign Language Video"
+        subtitle="Choose a recorded clip and get its translation as text."
+        aside={view !== "select" ? <DemoBadge /> : undefined}
+      />
+      <div className="gutter section">
+        <div className="inner">
 
       {view === "select" && (
-        <div className="space-y-5">
-          <div className="max-w-xs">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-10">
+          <div className="space-y-5">
             <LanguageSelector value={language} onChange={setLanguage} />
-          </div>
-          <VideoUploader file={file} onFileSelected={setFile} />
           <button
             type="button"
             onClick={startTranslation}
@@ -54,6 +56,8 @@ export function UploadTranslationPage() {
           >
             Translate Video
           </button>
+          </div>
+          <VideoUploader file={file} onFileSelected={setFile} />
         </div>
       )}
 
@@ -62,7 +66,7 @@ export function UploadTranslationPage() {
       )}
 
       {view === "result" && lastResult && (
-        <div className="space-y-4">
+        <div className="mx-auto max-w-5xl space-y-4">
           <TranslationResult result={lastResult} retryTo="/upload" />
           <button
             type="button"
@@ -76,6 +80,8 @@ export function UploadTranslationPage() {
           </button>
         </div>
       )}
-    </div>
+        </div>
+      </div>
+    </>
   );
 }

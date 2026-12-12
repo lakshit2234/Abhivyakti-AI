@@ -5,10 +5,11 @@ import { LiveTranslationPage } from "./pages/LiveTranslationPage";
 import { UploadTranslationPage } from "./pages/UploadTranslationPage";
 import { CounterPage } from "./pages/CounterPage";
 import { HelpPage } from "./pages/HelpPage";
+import { Footer } from "./components/Footer";
 
 export default function App() {
   return (
-    <div className="min-h-dvh bg-sand-50">
+    <div className="flex min-h-dvh flex-col bg-sand-50">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink-900 focus:px-4 focus:py-2 focus:text-sand-50"
@@ -16,7 +17,7 @@ export default function App() {
         Skip to main content
       </a>
       <AppHeader />
-      <main id="main-content">
+      <main id="main-content" className="flex-1">
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/live" element={<LiveTranslationPage />} />
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="*" element={<HomePage />} />
         </Routes>
       </main>
+      <Footer />
     </div>
   );
 }

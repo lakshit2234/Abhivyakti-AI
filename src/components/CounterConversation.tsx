@@ -33,7 +33,7 @@ export function CounterConversation({ language }: Props) {
 
   return (
     <div className="grid gap-4 sm:grid-cols-2">
-      <section aria-labelledby="deaf-panel" className="rounded-2xl border border-ink-900/10 bg-white p-5">
+      <section aria-labelledby="deaf-panel" className="rounded-2xl border border-ink-900/10 bg-surface p-5">
         <h3 id="deaf-panel" className="text-sm font-bold uppercase tracking-wide text-ink-800/70">
           Deaf user
         </h3>
@@ -64,7 +64,7 @@ export function CounterConversation({ language }: Props) {
         </button>
       </section>
 
-      <section aria-labelledby="staff-panel" className="rounded-2xl border border-ink-900/10 bg-white p-5">
+      <section aria-labelledby="staff-panel" className="rounded-2xl border border-ink-900/10 bg-surface p-5">
         <h3 id="staff-panel" className="text-sm font-bold uppercase tracking-wide text-ink-800/70">
           Staff
         </h3>

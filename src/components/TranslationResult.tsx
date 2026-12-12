@@ -32,7 +32,7 @@ export function TranslationResult({ result, retryTo, large = false }: Props) {
   };
 
   return (
-    <div className="rounded-2xl border border-ink-900/10 bg-white p-6 sm:p-8">
+    <div className="rounded-2xl border border-ink-900/10 bg-surface p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-sm font-semibold text-ink-800/70">
           Translated into {LANGUAGE_LABELS[result.targetLanguage].label}

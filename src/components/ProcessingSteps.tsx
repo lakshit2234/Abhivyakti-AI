@@ -10,7 +10,7 @@ export function ProcessingSteps({ stages, currentStageId, onCancel }: Props) {
   const currentIndex = stages.findIndex((s) => s.id === currentStageId);
 
   return (
-    <div className="rounded-2xl border border-ink-900/10 bg-white p-6 sm:p-8">
+    <div className="rounded-2xl border border-ink-900/10 bg-surface p-6 sm:p-8">
       <div className="mx-auto flex max-w-xs items-center justify-center">
         <div className="relative h-16 w-16" role="status" aria-live="polite">
           <div className="absolute inset-0 animate-spin rounded-full border-4 border-ink-900/10 border-t-ink-900" />

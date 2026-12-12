@@ -54,7 +54,7 @@ export function VideoUploader({ file, onFileSelected }: Props) {
             validateAndSet(e.dataTransfer.files?.[0] ?? null);
           }}
           className={`flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${
-            isDragging ? "border-ink-900 bg-ink-900/5" : "border-ink-900/25 bg-white"
+            isDragging ? "border-ink-900 bg-ink-900/5" : "border-ink-900/25 bg-surface"
           }`}
         >
           <svg width="40" height="40" viewBox="0 0 40 40" fill="none" aria-hidden="true" className="text-ink-700">
@@ -91,8 +91,8 @@ export function VideoUploader({ file, onFileSelected }: Props) {
   }
 
   return (
-    <div className="rounded-2xl border border-ink-900/10 bg-white p-4">
-      <div className="overflow-hidden rounded-xl bg-ink-950">
+    <div className="rounded-2xl border border-ink-900/10 bg-surface p-4">
+      <div className="overflow-hidden rounded-xl bg-night">
         {previewUrl && (
           <video src={previewUrl} controls className="aspect-video w-full object-contain" aria-label="Selected video preview" />
         )}

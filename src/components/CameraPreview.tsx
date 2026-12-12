@@ -80,7 +80,7 @@ export function CameraPreview({ active, onPermissionChange }: Props) {
   if (!active) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-ink-950 shadow-inner">
+    <div className="relative overflow-hidden rounded-2xl bg-night shadow-inner">
       <video
         ref={videoRef}
         autoPlay
@@ -90,12 +90,12 @@ export function CameraPreview({ active, onPermissionChange }: Props) {
         aria-label="Live camera preview"
       />
       {state.status === "requesting" && (
-        <div className="absolute inset-0 flex items-center justify-center bg-ink-950/80 text-sand-100">
+        <div className="absolute inset-0 flex items-center justify-center bg-night/80 text-sand-100">
           <p className="text-sm font-medium">Waiting for camera permission…</p>
         </div>
       )}
       {(state.status === "denied" || state.status === "error" || state.status === "unsupported") && (
-        <div className="absolute inset-0 flex items-center justify-center bg-ink-950/90 p-6 text-center text-sand-100">
+        <div className="absolute inset-0 flex items-center justify-center bg-night/90 p-6 text-center text-sand-100">
           <p className="max-w-xs text-sm font-medium">{state.message}</p>
         </div>
       )}
