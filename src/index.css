@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-dev: "Noto Sans Devanagari", "Inter", system-ui, sans-serif;
+
+  --color-ink-950: #0b2322;
+  --color-ink-900: #0f3d3e;
+  --color-ink-800: #15514f;
+  --color-ink-700: #1c6663;
+  --color-ink-600: #237c78;
+
+  --color-sand-50: #fffdf7;
+  --color-sand-100: #fbf4e4;
+  --color-sand-200: #f3e4bf;
+
+  --color-gold-400: #e8c77e;
+  --color-gold-500: #d9ac4c;
+  --color-gold-600: #b8872f;
+
+  --color-ok-500: #2f9e63;
+  --color-warn-500: #c9821f;
+  --color-danger-500: #c23b3b;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-sand-50);
+  color: var(--color-ink-950);
+  -webkit-font-smoothing: antialiased;
+}
+
+.lang-devanagari {
+  font-family: var(--font-dev);
+}
+
+/* Visible focus ring everywhere — accessibility requirement in spec */
+:focus-visible {
+  outline: 3px solid var(--color-gold-600);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
